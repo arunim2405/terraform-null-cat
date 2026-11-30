@@ -1,3 +1,4 @@
+# Kyro re-test 2026-11-30: header comment
 provider "local" {}
 
 variable "artifact_content" {
