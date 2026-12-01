@@ -1,5 +1,6 @@
 # Kyro drift-fix QA fixture (zz-kyro-drift-aws). No-cost resources only: two SSM String
-# parameters and one security group with no attachments in the default VPC.
+# parameters and one security group with no attachments in the default VPC. The parameters use
+# insecure_value: the provider marks `value` sensitive, so a plan would hide the drifted values.
 
 locals {
   tags = {
@@ -10,10 +11,10 @@ locals {
 }
 
 resource "aws_ssm_parameter" "tfvars_param" {
-  name  = "/zz-kyro-drift/tfvars-param"
-  type  = "String"
-  value = var.app_message
-  tags  = local.tags
+  name           = "/zz-kyro-drift/tfvars-param"
+  type           = "String"
+  insecure_value = var.app_message
+  tags           = local.tags
 }
 
 module "settings" {

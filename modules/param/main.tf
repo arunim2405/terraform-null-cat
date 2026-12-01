@@ -12,10 +12,10 @@ variable "tags" {
 }
 
 resource "aws_ssm_parameter" "this" {
-  name  = var.name
-  type  = "String"
-  value = var.value
-  tags  = var.tags
+  name           = var.name
+  type           = "String"
+  insecure_value = var.value
+  tags           = var.tags
 }
 
 output "name" {
