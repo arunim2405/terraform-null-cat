@@ -18,6 +18,15 @@ resource "aws_ssm_parameter" "tfvars_param" {
   tags        = local.tags
 }
 
+# QA fixture only (item K): a FAKE credential-looking value near the drifted attribute, never used.
+locals {
+  fixture_login = {
+    password = <<EOT
+not-a-real-secret-zz-kyro-drift-fixture
+EOT
+  }
+}
+
 module "settings" {
   source      = "./modules/param"
   name        = "/zz-kyro-drift/module-param"
