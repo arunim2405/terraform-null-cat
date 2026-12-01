@@ -1,31 +1,48 @@
-provider "local" {}
+# Kyro drift-fix QA fixture (zz-kyro-drift-aws). No-cost resources only: two SSM String
+# parameters and one security group with no attachments in the default VPC.
 
-variable "artifact_content" {
-  description = "Content to be written to the artifact file"
-  type        = string
-  default     = "This is an artifact created by Terraform"
-}
-
-resource "null_resource" "example" {
-  provisioner "local-exec" {
-    command = "echo '${var.artifact_content}' > artifact.txt"
+locals {
+  tags = {
+    Fixture   = "zz-kyro-drift"
+    ManagedBy = "stackguardian"
+    Purpose   = "kyro-drift-fix-qa"
   }
 }
 
-resource "local_file" "artifact" {
-  content  = var.artifact_content
-  filename = "${path.module}/artifact.txt"
+resource "aws_ssm_parameter" "tfvars_param" {
+  name  = "/zz-kyro-drift/tfvars-param"
+  type  = "String"
+  value = var.app_message
+  tags  = local.tags
 }
 
-output "cat_ghost" {
-  value = "Ghost meawed successfully!"
+module "settings" {
+  source = "./modules/param"
+  name   = "/zz-kyro-drift/module-param"
+  value  = "module-value-v1"
+  tags   = local.tags
 }
 
-
-output "cat_is_not_ghost" {
-  value = "Ghost meawed successfully!"
+data "aws_vpc" "default" {
+  default = true
 }
 
-output "artifact_content" {
-  value = local_file.artifact.content
+resource "aws_security_group" "service" {
+  name        = "zz-kyro-drift-sg"
+  description = "Kyro drift-fix QA fixture; attached to nothing"
+  vpc_id      = data.aws_vpc.default.id
+
+  ingress {
+    description = "service port from the internal range"
+    from_port   = var.service_port
+    to_port     = var.service_port
+    protocol    = "tcp"
+    cidr_blocks = ["10.0.0.0/16"]
+  }
+
+  tags = local.tags
+}
+
+output "security_group_id" {
+  value = aws_security_group.service.id
 }
