@@ -21,7 +21,7 @@ resource "aws_ssm_parameter" "tfvars_param" {
 module "settings" {
   source      = "./modules/param"
   name        = "/zz-kyro-drift/module-param"
-  description = "module-description-v1"
+  description = "module-console-v3"
   tags        = local.tags
 }
 

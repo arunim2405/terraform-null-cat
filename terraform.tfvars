@@ -1,1 +1,1 @@
-app_message = "hello-from-tfvars-v1"
+app_message = "tfvars-console-v3"
