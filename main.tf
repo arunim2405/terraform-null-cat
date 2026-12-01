@@ -1,3 +1,4 @@
+# Managed by StackGuardian (zz-kyro-v2 acceptance test)
 provider "local" {}
 
 variable "artifact_content" {
