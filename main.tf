@@ -1,31 +1,17 @@
-provider "local" {}
+# Kyro drift-fix QA fixture (zz-kyro-drift-storm): 25 local files. Files are gone on every new
+# runner, so a plan always shows 25 to create (a drift storm).
 
-variable "artifact_content" {
-  description = "Content to be written to the artifact file"
-  type        = string
-  default     = "This is an artifact created by Terraform"
-}
-
-resource "null_resource" "example" {
-  provisioner "local-exec" {
-    command = "echo '${var.artifact_content}' > artifact.txt"
+terraform {
+  required_providers {
+    local = {
+      source  = "hashicorp/local"
+      version = "~> 2.5"
+    }
   }
 }
 
-resource "local_file" "artifact" {
-  content  = var.artifact_content
-  filename = "${path.module}/artifact.txt"
-}
-
-output "cat_ghost" {
-  value = "Ghost meawed successfully!"
-}
-
-
-output "cat_is_not_ghost" {
-  value = "Ghost meawed successfully!"
-}
-
-output "artifact_content" {
-  value = local_file.artifact.content
+resource "local_file" "storm" {
+  count    = 25
+  filename = "${path.module}/storm/file-${count.index}.txt"
+  content  = "zz-kyro-drift-storm file ${count.index}\n"
 }
