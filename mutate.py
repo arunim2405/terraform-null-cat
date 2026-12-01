@@ -1,0 +1,50 @@
+"""Out-of-band changes to zz-kyro-drift-aws (the runner has boto3, not the aws CLI).
+mutate.py <case> <value> <region> <port>"""
+import sys
+
+import boto3
+
+case, value, region, port = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4])
+ssm = boto3.client("ssm", region_name=region)
+ec2 = boto3.client("ec2", region_name=region)
+
+
+def put(name, val):
+    ssm.put_parameter(Name=name, Value=val, Type="String", Overwrite=True)
+    print("put", name, val)
+
+
+def perm(cidr):
+    return [{"IpProtocol": "tcp", "FromPort": port, "ToPort": port, "IpRanges": [{"CidrIp": cidr}]}]
+
+
+def sg_id():
+    groups = ec2.describe_security_groups(Filters=[{"Name": "group-name", "Values": ["zz-kyro-drift-sg"]}])["SecurityGroups"]
+    assert len(groups) == 1, groups
+    return groups[0]["GroupId"]
+
+
+def swap(old, new):
+    gid = sg_id()
+    try:
+        ec2.revoke_security_group_ingress(GroupId=gid, IpPermissions=perm(old))
+        print("revoked", gid, old)
+    except Exception as exc:  # noqa: BLE001 - absent rule is fine
+        print("revoke skipped", gid, old, type(exc).__name__)
+    try:
+        ec2.authorize_security_group_ingress(GroupId=gid, IpPermissions=perm(new))
+        print("authorized", gid, new)
+    except Exception as exc:  # noqa: BLE001 - a duplicate rule is fine
+        print("authorize skipped", gid, new, type(exc).__name__)
+
+
+if case == "probe":
+    print("caller", boto3.client("sts", region_name=region).get_caller_identity()["Arn"])
+if case in ("params", "param_tfvars"):
+    put("/zz-kyro-drift/tfvars-param", f"tfvars-{value}")
+if case in ("params", "param_module"):
+    put("/zz-kyro-drift/module-param", f"module-{value}")
+if case == "sg_open":
+    swap("10.0.0.0/16", "0.0.0.0/0")
+if case == "sg_close":
+    swap("0.0.0.0/0", "10.0.0.0/16")
