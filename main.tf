@@ -12,11 +12,6 @@ resource "null_resource" "example" {
   }
 }
 
-resource "local_file" "artifact" {
-  content  = var.artifact_content
-  filename = "${path.module}/artifact.txt"
-}
-
 output "cat_ghost" {
   value = "Ghost meawed successfully!"
 }
@@ -27,5 +22,5 @@ output "cat_is_not_ghost" {
 }
 
 output "artifact_content" {
-  value = local_file.artifact.content
+  value = var.artifact_content
 }
