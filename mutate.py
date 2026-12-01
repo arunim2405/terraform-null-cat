@@ -9,9 +9,11 @@ ssm = boto3.client("ssm", region_name=region)
 ec2 = boto3.client("ec2", region_name=region)
 
 
-def put(name, val):
-    ssm.put_parameter(Name=name, Value=val, Type="String", Overwrite=True)
-    print("put", name, val)
+def put(name, description):
+    """Change a parameter's description (its value is sensitive in the provider, so a plan would hide it)."""
+    value = ssm.get_parameter(Name=name)["Parameter"]["Value"]
+    ssm.put_parameter(Name=name, Value=value, Description=description, Type="String", Overwrite=True)
+    print("put", name, "description", description)
 
 
 def perm(cidr):
