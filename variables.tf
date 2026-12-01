@@ -5,7 +5,7 @@ variable "region" {
 
 variable "app_message" {
   type        = string
-  description = "Value of the tfvars-defined SSM parameter."
+  description = "Description of the tfvars-defined SSM parameter."
 }
 
 variable "service_port" {

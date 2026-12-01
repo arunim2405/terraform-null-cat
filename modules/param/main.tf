@@ -2,7 +2,7 @@ variable "name" {
   type = string
 }
 
-variable "value" {
+variable "description" {
   type = string
 }
 
@@ -12,10 +12,11 @@ variable "tags" {
 }
 
 resource "aws_ssm_parameter" "this" {
-  name           = var.name
-  type           = "String"
-  insecure_value = var.value
-  tags           = var.tags
+  name        = var.name
+  description = var.description
+  type        = "String"
+  value       = "module-param-value"
+  tags        = var.tags
 }
 
 output "name" {
