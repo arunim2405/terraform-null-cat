@@ -17,6 +17,10 @@ resource "aws_ssm_parameter" "tfvars_param" {
   type        = "String"
   value       = "tfvars-param-value"
   tags        = local.tags
+
+  lifecycle {
+    ignore_changes = [description]
+  }
 }
 
 # QA fixture only (item K): a FAKE credential-looking value near the drifted attribute, never used.
