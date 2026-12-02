@@ -17,10 +17,6 @@ resource "aws_ssm_parameter" "this" {
   type        = "String"
   value       = "module-param-value"
   tags        = var.tags
-
-  lifecycle {
-    ignore_changes = [description]
-  }
 }
 
 output "name" {
