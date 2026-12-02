@@ -50,3 +50,10 @@ if case == "sg_open":
     swap("10.0.0.0/16", "0.0.0.0/0")
 if case == "sg_close":
     swap("0.0.0.0/0", "10.0.0.0/16")
+if case in ("s3_unblock", "s3_block"):
+    # re-test item 3: one block_public_* flag off on the empty fixture bucket (no policy, ACLs disabled)
+    s3 = boto3.client("s3", region_name=region)
+    off = case == "s3_unblock"
+    s3.put_public_access_block(Bucket="zz-kyro-drift-756925330322-euc1", PublicAccessBlockConfiguration={
+        "BlockPublicAcls": True, "IgnorePublicAcls": True, "BlockPublicPolicy": not off, "RestrictPublicBuckets": True})
+    print("put public access block", "BlockPublicPolicy", not off)
