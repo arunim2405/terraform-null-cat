@@ -31,7 +31,7 @@ EOT
 module "settings" {
   source      = "./modules/param"
   name        = "/zz-kyro-drift/module-param"
-  description = "module-console-v6"
+  description = "module-console-v3"
   tags        = local.tags
 }
 
