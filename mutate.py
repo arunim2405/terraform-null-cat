@@ -59,3 +59,14 @@ if case in ("s3_unblock", "s3_block"):
     print("put public access block", "BlockPublicPolicy", not off)
 if case == "param_tofu":
     put("/zz-kyro-drift/tofu-param", f"tofu-{value}")
+if case in ("s3_manual", "s3_restore"):
+    # zz-kyro-drift-s3 manual test: tags + versioning only (the bucket stays private)
+    s3 = boto3.client("s3", region_name=region)
+    bucket = "zz-kyro-drift-s3-756925330322-euc1"
+    tags = {"Fixture": "zz-kyro-drift-s3", "ManagedBy": "stackguardian", "Environment": "qa", "Owner": "platform-team"}
+    if case == "s3_manual":
+        tags.update({"Environment": "prod", "Owner": "console-user", "ChangedBy": value})
+    s3.put_bucket_tagging(Bucket=bucket, Tagging={"TagSet": [{"Key": k, "Value": v} for k, v in tags.items()]})
+    status = "Suspended" if case == "s3_manual" else "Enabled"
+    s3.put_bucket_versioning(Bucket=bucket, VersioningConfiguration={"Status": status})
+    print("s3", bucket, "tags", tags, "versioning", status)
