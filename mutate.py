@@ -57,3 +57,5 @@ if case in ("s3_unblock", "s3_block"):
     s3.put_public_access_block(Bucket="zz-kyro-drift-756925330322-euc1", PublicAccessBlockConfiguration={
         "BlockPublicAcls": True, "IgnorePublicAcls": True, "BlockPublicPolicy": not off, "RestrictPublicBuckets": True})
     print("put public access block", "BlockPublicPolicy", not off)
+if case == "param_tofu":
+    put("/zz-kyro-drift/tofu-param", f"tofu-{value}")
