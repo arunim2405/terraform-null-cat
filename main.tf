@@ -1,5 +1,6 @@
 # Kyro drift-fix QA fixture (zz-kyro-drift-aws). No-cost resources only: two SSM String
-# parameters and one security group with no attachments in the default VPC. The drifting attribute
+# parameters, one security group with no attachments in the default VPC, and one empty S3 bucket
+# (no policy, ACLs disabled) whose public access block is the item 3 loosening target. The drifting attribute
 # of the parameters is `description`: the provider marks `value` sensitive, so a plan hides it.
 
 locals {
@@ -52,6 +53,19 @@ resource "aws_security_group" "service" {
   }
 
   tags = local.tags
+}
+
+resource "aws_s3_bucket" "fixture" {
+  bucket = "zz-kyro-drift-756925330322-euc1"
+  tags   = local.tags
+}
+
+resource "aws_s3_bucket_public_access_block" "fixture" {
+  bucket                  = aws_s3_bucket.fixture.id
+  block_public_acls       = true
+  block_public_policy     = true
+  ignore_public_acls      = true
+  restrict_public_buckets = true
 }
 
 output "security_group_id" {
