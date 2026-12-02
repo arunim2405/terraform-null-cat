@@ -1,31 +1,26 @@
-provider "local" {}
-
-variable "artifact_content" {
-  description = "Content to be written to the artifact file"
-  type        = string
-  default     = "This is an artifact created by Terraform"
-}
-
-resource "null_resource" "example" {
-  provisioner "local-exec" {
-    command = "echo '${var.artifact_content}' > artifact.txt"
+# Kyro drift-fix QA fixture (zz-kyro-drift-tofu), OpenTofu: one SSM String parameter (no cost).
+# The drifting attribute is `description` (the provider marks `value` sensitive).
+terraform {
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 5.0"
+    }
   }
 }
 
-resource "local_file" "artifact" {
-  content  = var.artifact_content
-  filename = "${path.module}/artifact.txt"
+provider "aws" {
+  region = "eu-central-1"
 }
 
-output "cat_ghost" {
-  value = "Ghost meawed successfully!"
-}
-
-
-output "cat_is_not_ghost" {
-  value = "Ghost meawed successfully!"
-}
-
-output "artifact_content" {
-  value = local_file.artifact.content
+resource "aws_ssm_parameter" "tofu_param" {
+  name        = "/zz-kyro-drift/tofu-param"
+  description = "tofu-v1"
+  type        = "String"
+  value       = "tofu-param-value"
+  tags = {
+    Fixture   = "zz-kyro-drift"
+    ManagedBy = "stackguardian"
+    Purpose   = "kyro-drift-fix-qa"
+  }
 }
