@@ -22,7 +22,7 @@ variable "region" {
 
 variable "environment" {
   type    = string
-  default = "qa"
+  default = "prod"
 }
 
 data "aws_caller_identity" "current" {}
@@ -33,7 +33,8 @@ locals {
     Fixture     = "zz-kyro-demo-s3"
     ManagedBy   = "stackguardian"
     Environment = var.environment
-    Owner       = "platform-team"
+    Owner       = "console-user"
+    ChangedBy   = "demo-user"
   }
 }
 
@@ -69,7 +70,7 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "this" {
 resource "aws_s3_bucket_versioning" "this" {
   bucket = aws_s3_bucket.this.id
   versioning_configuration {
-    status = "Enabled"
+    status = "Suspended"
   }
 }
 
