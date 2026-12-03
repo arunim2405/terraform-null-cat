@@ -59,7 +59,7 @@ if case in ("s3_unblock", "s3_block"):
     print("put public access block", "BlockPublicPolicy", not off)
 if case == "param_tofu":
     put("/zz-kyro-drift/tofu-param", f"tofu-{value}")
-S3_FIXTURES = {"s3": "zz-kyro-drift-s3", "s3demo": "zz-kyro-demo-s3"}
+S3_FIXTURES = {"s3": "zz-kyro-drift-s3", "s3demo": "zz-kyro-demo-s3", "s3fresh": "zz-kyro-drift-fresh"}
 s3_fixture, _, s3_action = case.rpartition("_")
 if s3_fixture in S3_FIXTURES and s3_action in ("manual", "restore"):
     # manual-test fixtures: tags + versioning only (the bucket stays private)
