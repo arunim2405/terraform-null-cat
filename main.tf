@@ -1,31 +1,15 @@
-provider "local" {}
+# Kyro template drift QA fixture (template /demo-org/zz-kyro-tpl-s3): one empty S3 bucket per workflow.
+# Tag `team` is hardcoded here; tag `owner` comes from an input. Drift it with the zz-kyro-tpl-mutator workflow.
 
-variable "artifact_content" {
-  description = "Content to be written to the artifact file"
-  type        = string
-  default     = "This is an artifact created by Terraform"
-}
-
-resource "null_resource" "example" {
-  provisioner "local-exec" {
-    command = "echo '${var.artifact_content}' > artifact.txt"
+resource "aws_s3_bucket" "this" {
+  bucket        = "zzkyrotpl-${var.name}"
+  force_destroy = true
+  tags = {
+    team  = "platform"
+    owner = var.owner
   }
 }
 
-resource "local_file" "artifact" {
-  content  = var.artifact_content
-  filename = "${path.module}/artifact.txt"
-}
-
-output "cat_ghost" {
-  value = "Ghost meawed successfully!"
-}
-
-
-output "cat_is_not_ghost" {
-  value = "Ghost meawed successfully!"
-}
-
-output "artifact_content" {
-  value = local_file.artifact.content
+output "bucket_name" {
+  value = aws_s3_bucket.this.bucket
 }
