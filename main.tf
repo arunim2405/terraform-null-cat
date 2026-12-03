@@ -1,5 +1,5 @@
-# Kyro drift-fix manual-test fixture (zz-kyro-drift-s3): one private, empty S3 bucket in the QA account.
-# Drift it with the zz-kyro-drift-aws-mutator workflow (TF_VAR_drift_case=s3_manual), then run a drift check.
+# Kyro drift-fix manual-test fixture (zz-kyro-drift-fresh): one private, empty S3 bucket in the QA account.
+# Drift it with the zz-kyro-drift-aws-mutator workflow (TF_VAR_drift_case=s3fresh_manual), then run a drift check.
 
 terraform {
   required_version = ">= 1.5.0"
@@ -28,9 +28,9 @@ variable "environment" {
 data "aws_caller_identity" "current" {}
 
 locals {
-  bucket = "zz-kyro-drift-s3-${data.aws_caller_identity.current.account_id}-euc1"
+  bucket = "zz-kyro-drift-fresh-${data.aws_caller_identity.current.account_id}-euc1"
   tags = {
-    Fixture     = "zz-kyro-drift-s3"
+    Fixture     = "zz-kyro-drift-fresh"
     ManagedBy   = "stackguardian"
     Environment = var.environment
     Owner       = "platform-team"
