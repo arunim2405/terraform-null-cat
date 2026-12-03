@@ -1,31 +1,32 @@
-provider "local" {}
+# Kyro template drift QA fixture (zz-kyro-tpl-mutator): its apply changes the tags of the bucket that
+# zz-kyro-tpl-sgpub manages, out of band ("someone changed it in the console"). Bucket stays private.
 
-variable "artifact_content" {
-  description = "Content to be written to the artifact file"
-  type        = string
-  default     = "This is an artifact created by Terraform"
+terraform {
+  required_version = ">= 1.5.0"
 }
 
-resource "null_resource" "example" {
-  provisioner "local-exec" {
-    command = "echo '${var.artifact_content}' > artifact.txt"
+variable "bucket" {
+  type = string
+}
+
+variable "drift_case" {
+  type    = string
+  default = "manual"
+  validation {
+    condition     = contains(["manual", "restore"], var.drift_case)
+    error_message = "unknown drift_case"
   }
 }
 
-resource "local_file" "artifact" {
-  content  = var.artifact_content
-  filename = "${path.module}/artifact.txt"
+variable "drift_value" {
+  type    = string
+  default = "console-v1"
 }
 
-output "cat_ghost" {
-  value = "Ghost meawed successfully!"
-}
+resource "terraform_data" "mutate" {
+  triggers_replace = [var.bucket, var.drift_case, var.drift_value, timestamp()]
 
-
-output "cat_is_not_ghost" {
-  value = "Ghost meawed successfully!"
-}
-
-output "artifact_content" {
-  value = local_file.artifact.content
+  provisioner "local-exec" {
+    command = "python3 ${path.module}/mutate.py ${var.bucket} ${var.drift_case} ${var.drift_value}"
+  }
 }
