@@ -40,6 +40,10 @@ locals {
 resource "aws_s3_bucket" "this" {
   bucket = local.bucket
   tags   = local.tags
+
+  lifecycle {
+    ignore_changes = [tags, tags_all]
+  }
 }
 
 resource "aws_s3_bucket_ownership_controls" "this" {
@@ -70,6 +74,10 @@ resource "aws_s3_bucket_versioning" "this" {
   bucket = aws_s3_bucket.this.id
   versioning_configuration {
     status = "Enabled"
+  }
+
+  lifecycle {
+    ignore_changes = [versioning_configuration[0].status]
   }
 }
 
