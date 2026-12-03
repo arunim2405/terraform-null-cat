@@ -1,5 +1,7 @@
 # Kyro template drift QA fixture (zz-kyro-tpl-mutator): its apply changes the tags of the bucket that
 # zz-kyro-tpl-sgpub manages, out of band ("someone changed it in the console"). Bucket stays private.
+# drift_case "set": drift_value is "key=value,key=value"; those tags are set on var.bucket, the others kept
+# (used for the zz-kyro-tpl-a..d buckets of template /demo-org/zz-kyro-tpl-s3).
 
 terraform {
   required_version = ">= 1.5.0"
@@ -13,7 +15,7 @@ variable "drift_case" {
   type    = string
   default = "manual"
   validation {
-    condition     = contains(["manual", "restore"], var.drift_case)
+    condition     = contains(["manual", "restore", "set"], var.drift_case)
     error_message = "unknown drift_case"
   }
 }
