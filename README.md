@@ -1,6 +1,5 @@
-# zz-kyro-drift-s3
+# zz-kyro-hybrid-canary
 
-Manual-test fixture for Kyro "Fix a drift" on QA (demo-org, workflow `zz-kyro-drift/zz-kyro-drift-s3`).
-One private, empty, encrypted S3 bucket with versioning on. Out-of-band change: run
-`zz-kyro-drift-aws-mutator` with `TF_VAR_drift_case=s3_manual` (changes the Environment/Owner tags,
-adds a ChangedBy tag, suspends versioning). Then run a drift check on `zz-kyro-drift-s3`.
+Masking fixture for the Kyro hybrid experiment (kh1) on QA (demo-org, workflows `zz-kyro-hybrid/zz-kyro-hybrid-canary`
+and `zz-kyro-hybrid/zz-kyro-hybrid-chain`). `terraform_data` only. The canary values are set on the workflows as
+environment variables (`TF_VAR_db_password`, `TF_VAR_api_token`, `TF_VAR_note`), not in this code.
