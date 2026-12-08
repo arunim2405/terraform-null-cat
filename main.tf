@@ -34,6 +34,7 @@ locals {
     ManagedBy   = "stackguardian"
     Environment = var.environment
     Owner       = "platform-team"
+    kh15        = "policy-fix"
   }
 }
 
