@@ -6,7 +6,7 @@ terraform {
 
 variable "note" {
   type    = string
-  default = "kh15"
+  default = "kh15-upstream"
 }
 
 resource "terraform_data" "kh15" {
