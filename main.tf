@@ -1,3 +1,4 @@
+# kh15 inventory
 provider "local" {}
 
 variable "artifact_content" {
