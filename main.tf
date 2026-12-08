@@ -1,31 +1,20 @@
-# Kyro hybrid (kh1) masking fixture (zz-kyro-hybrid-canary): terraform_data only, no cloud resources.
-# Every canary value comes from the workflow's environment (TF_VAR_*), never from this code.
+# Kyro V1.5 fixture (zz-kyro-v15-*): terraform_data only, no cloud resources, no secrets.
 
 terraform {
   required_version = ">= 1.5.0"
 }
 
-variable "db_password" {
-  type      = string
-  sensitive = true
-}
-
-variable "api_token" {
-  type = string
-}
-
 variable "note" {
-  type = string
+  type    = string
+  default = "kh15"
 }
 
-resource "terraform_data" "canary" {
+resource "terraform_data" "kh15" {
   input = {
-    db_password = var.db_password # sensitive variable
-    api_token   = var.api_token   # not sensitive, secret-like key name
-    note        = var.note        # plain attribute
+    note = var.note
   }
 }
 
 output "note" {
-  value = terraform_data.canary.output.note
+  value = terraform_data.kh15.output.note
 }
