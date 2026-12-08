@@ -33,7 +33,7 @@ locals {
     Fixture     = "zz-kyro-hybrid-s3"
     ManagedBy   = "stackguardian"
     Environment = var.environment
-    Owner       = "platform-team"
+    Owner       = "kh15-drift"
   }
 }
 
