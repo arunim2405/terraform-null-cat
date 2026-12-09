@@ -1,5 +1,6 @@
-# Kyro drift-fix manual-test fixture (zz-kyro-drift-fresh): one private, empty S3 bucket in the QA account.
-# Drift it with the zz-kyro-drift-aws-mutator workflow (TF_VAR_drift_case=s3fresh_manual), then run a drift check.
+# Kyro parity fixture F-var (zz-kyro-parity-var): one private, empty S3 bucket in the QA account.
+# Its Environment tag comes from terraform.tfvars and its Owner tag from a variable default, so accepting the
+# drift made by the zz-kyro-drift-aws-mutator case s3var_manual means editing only those two values.
 
 terraform {
   required_version = ">= 1.5.0"
@@ -21,19 +22,23 @@ variable "region" {
 }
 
 variable "environment" {
+  type = string
+}
+
+variable "owner" {
   type    = string
-  default = "qa"
+  default = "platform-team"
 }
 
 data "aws_caller_identity" "current" {}
 
 locals {
-  bucket = "zz-kyro-drift-fresh-${data.aws_caller_identity.current.account_id}-euc1"
+  bucket = "zz-kyro-parity-var-${data.aws_caller_identity.current.account_id}-euc1"
   tags = {
-    Fixture     = "zz-kyro-drift-fresh"
+    Fixture     = "zz-kyro-parity-var"
     ManagedBy   = "stackguardian"
     Environment = var.environment
-    Owner       = "platform-team"
+    Owner       = var.owner
   }
 }
 
