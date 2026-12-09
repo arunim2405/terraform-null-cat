@@ -6,7 +6,7 @@ resource "aws_s3_bucket" "this" {
   bucket        = "zzkyrotpl-${var.name}"
   force_destroy = true
   tags = {
-    team  = "platform"
+    team  = "payments"
     owner = var.owner
   }
 }
