@@ -73,3 +73,12 @@ if s3_fixture in S3_FIXTURES and s3_action in ("manual", "restore"):
     status = "Suspended" if s3_action == "manual" else "Enabled"
     s3.put_bucket_versioning(Bucket=bucket, VersioningConfiguration={"Status": status})
     print("s3", bucket, "tags", tags, "versioning", status)
+if case in ("s3var_manual", "s3var_restore"):
+    # F-var: only the two tags whose values come from terraform.tfvars and a variable default
+    s3 = boto3.client("s3", region_name=region)
+    bucket = "zz-kyro-parity-var-756925330322-euc1"
+    manual = case == "s3var_manual"
+    tags = {"Fixture": "zz-kyro-parity-var", "ManagedBy": "stackguardian",
+            "Environment": "prod" if manual else "qa", "Owner": "console-user" if manual else "platform-team"}
+    s3.put_bucket_tagging(Bucket=bucket, Tagging={"TagSet": [{"Key": k, "Value": v} for k, v in tags.items()]})
+    print("s3", bucket, "tags", tags)

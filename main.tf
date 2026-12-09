@@ -25,7 +25,7 @@ variable "drift_case" {
   type    = string
   default = "probe"
   validation {
-    condition     = contains(["probe", "params", "param_tfvars", "param_module", "sg_open", "sg_close", "s3_unblock", "s3_block", "param_tofu", "s3_manual", "s3_restore", "s3demo_manual", "s3demo_restore", "s3fresh_manual", "s3fresh_restore"], var.drift_case)
+    condition     = contains(["probe", "params", "param_tfvars", "param_module", "sg_open", "sg_close", "s3_unblock", "s3_block", "param_tofu", "s3_manual", "s3_restore", "s3demo_manual", "s3demo_restore", "s3fresh_manual", "s3fresh_restore", "s3var_manual", "s3var_restore"], var.drift_case)
     error_message = "unknown drift_case"
   }
 }
