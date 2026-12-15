@@ -27,7 +27,7 @@ variable "environment" {
 
 variable "owner" {
   type    = string
-  default = "platform-team"
+  default = "console-user"
 }
 
 data "aws_caller_identity" "current" {}
@@ -39,6 +39,7 @@ locals {
     ManagedBy   = "stackguardian"
     Environment = var.environment
     Owner       = var.owner
+    ChangedBy   = "manual-test"
   }
 }
 
@@ -74,7 +75,7 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "this" {
 resource "aws_s3_bucket_versioning" "this" {
   bucket = aws_s3_bucket.this.id
   versioning_configuration {
-    status = "Enabled"
+    status = "Suspended"
   }
 }
 
