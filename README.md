@@ -1,4 +1,1 @@
-# zz-kyro-parity-var
-
-Kyro parity QA fixture F-var. Drift: mutator case `s3var_manual` (Environment=prod, Owner=console-user); `s3var_restore` resets.
-Accepting the drift = `environment = "prod"` in terraform.tfvars and `default = "console-user"` for `owner`.
+Kyro fixture zz-kyro-ccp-set: drift fixed by workflow settings (IaC input data and an environment variable).

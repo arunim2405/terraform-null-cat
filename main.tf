@@ -1,6 +1,7 @@
-# Kyro parity fixture F-var (zz-kyro-parity-var): one private, empty S3 bucket in the QA account.
-# Its Environment tag comes from terraform.tfvars and its Owner tag from a variable default, so accepting the
-# drift made by the zz-kyro-drift-aws-mutator case s3var_manual means editing only those two values.
+# Kyro fixture F-set (zz-kyro-ccp-set): one private, empty S3 bucket in the QA account.
+# Its Environment tag comes from the workflow's IaC input data and its Owner tag from the workflow's
+# TF_VAR_owner environment variable, so accepting the drift made by the mutator case s3set_manual means
+# changing workflow settings, not code.
 
 terraform {
   required_version = ">= 1.5.0"
@@ -26,16 +27,15 @@ variable "environment" {
 }
 
 variable "owner" {
-  type    = string
-  default = "platform-team"
+  type = string
 }
 
 data "aws_caller_identity" "current" {}
 
 locals {
-  bucket = "zz-kyro-parity-var-${data.aws_caller_identity.current.account_id}-euc1"
+  bucket = "zz-kyro-ccp-set-${data.aws_caller_identity.current.account_id}-euc1"
   tags = {
-    Fixture     = "zz-kyro-parity-var"
+    Fixture     = "zz-kyro-ccp-set"
     ManagedBy   = "stackguardian"
     Environment = var.environment
     Owner       = var.owner
