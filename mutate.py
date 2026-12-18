@@ -82,3 +82,12 @@ if case in ("s3var_manual", "s3var_restore"):
             "Environment": "prod" if manual else "qa", "Owner": "console-user" if manual else "platform-team"}
     s3.put_bucket_tagging(Bucket=bucket, Tagging={"TagSet": [{"Key": k, "Value": v} for k, v in tags.items()]})
     print("s3", bucket, "tags", tags)
+if case in ("s3set_manual", "s3set_restore"):
+    # F-set: Environment comes from IaC input data, Owner from the TF_VAR_owner environment variable
+    s3 = boto3.client("s3", region_name=region)
+    bucket = "zz-kyro-ccp-set-756925330322-euc1"
+    manual = case == "s3set_manual"
+    tags = {"Fixture": "zz-kyro-ccp-set", "ManagedBy": "stackguardian",
+            "Environment": "prod" if manual else "qa", "Owner": "console-user" if manual else "platform-team"}
+    s3.put_bucket_tagging(Bucket=bucket, Tagging={"TagSet": [{"Key": k, "Value": v} for k, v in tags.items()]})
+    print("s3", bucket, "tags", tags)
