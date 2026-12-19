@@ -27,7 +27,7 @@ variable "environment" {
 
 variable "owner" {
   type    = string
-  default = "platform-team"
+  default = "console-user"
 }
 
 data "aws_caller_identity" "current" {}
